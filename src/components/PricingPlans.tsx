@@ -3,13 +3,50 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  LayoutDashboard, BarChart3, History, Package, Link2, BookOpen,
-  ClipboardList, Bot, FileText, ShieldCheck, ShoppingCart, Check,
-  X, Zap, Star, Crown, ArrowRight, MapPin, MessageCircle, Palette,
-  Headphones, Boxes, Store, Truck, MessageSquare, Image as ImageIcon,
-  Users, Smartphone, Globe, Wallet, Receipt, Search, Activity,
-  GitCompare, ChevronDown, ChevronUp, Send, PieChart, Lock, 
-  Share2, TrendingUp, Clock, ListOrdered, Download
+  LayoutDashboard,
+  BarChart3,
+  History,
+  Package,
+  Link2,
+  BookOpen,
+  ClipboardList,
+  Bot,
+  FileText,
+  ShieldCheck,
+  ShoppingCart,
+  Check,
+  X,
+  Zap,
+  Star,
+  Crown,
+  ArrowRight,
+  MapPin,
+  MessageCircle,
+  Palette,
+  Headphones,
+  Boxes,
+  Store,
+  Truck,
+  MessageSquare,
+  Image as ImageIcon,
+  Users,
+  Smartphone,
+  Globe,
+  Wallet,
+  Receipt,
+  Search,
+  Activity,
+  GitCompare,
+  ChevronDown,
+  ChevronUp,
+  Send,
+  PieChart,
+  Lock,
+  Share2,
+  TrendingUp,
+  Clock,
+  ListOrdered,
+  Download,
 } from "lucide-react";
 
 // --- Tipos y Estructura ---
@@ -44,7 +81,8 @@ const categories: Category[] = [
     id: "catalogo",
     name: "Catálogo Online",
     icon: Smartphone,
-    description: "Tu negocio en la web con un catálogo interactivo y contacto directo.",
+    description:
+      "Tu negocio en la web con un catálogo interactivo y contacto directo.",
     tiers: {
       free: {
         name: "Plan Free",
@@ -56,13 +94,13 @@ const categories: Category[] = [
         bg: "bg-slate-500/5",
         icon: Zap,
         featureLimit: 7,
-        featureData: { 
-          productos: "6 Productos", 
+        featureData: {
+          productos: "6 Productos",
           personalizacion: "Básica",
           pedidos: "30 pedidos/mes",
-          enlace: "Enlace único"
+          enlace: "Enlace único",
         },
-        externalLink: "https://free.miracode.tech/login"
+        externalLink: "https://free.miracode.tech/login",
       },
       basico: {
         name: "Basico",
@@ -74,11 +112,11 @@ const categories: Category[] = [
         bg: "bg-sky-500/5",
         icon: Zap,
         featureLimit: 11,
-        featureData: { 
-          productos: "30 Productos", 
+        featureData: {
+          productos: "30 Productos",
           personalizacion: "Estándar",
           pedidos: "250 pedidos/mes",
-          enlace: "tu-negocio.miracode.tech"
+          enlace: "tu-negocio.miracode.tech",
         },
       },
       pro: {
@@ -92,11 +130,11 @@ const categories: Category[] = [
         icon: Star,
         popular: true,
         featureLimit: 13,
-        featureData: { 
-          productos: "100 Productos", 
+        featureData: {
+          productos: "100 Productos",
           personalizacion: "Avanzada",
           pedidos: "500 pedidos/mes",
-          enlace: "tu-negocio.miracode.tech"
+          enlace: "tu-negocio.miracode.tech",
         },
       },
       ultra: {
@@ -109,12 +147,12 @@ const categories: Category[] = [
         bg: "bg-amber-500/5",
         icon: Crown,
         featureLimit: 16,
-        featureData: { 
-          productos: "Ilimitados", 
-          personalizacion: "Completa", 
+        featureData: {
+          productos: "Ilimitados",
+          personalizacion: "Completa",
           soporte: "24/7 Dedicado",
           pedidos: "Ilimitados",
-          enlace: "tu-negocio.miracode.tech"
+          enlace: "tu-negocio.miracode.tech",
         },
       },
     },
@@ -123,7 +161,8 @@ const categories: Category[] = [
     id: "bot",
     name: "WhatsApp Bot Pedidos",
     icon: MessageSquare,
-    description: "Automatización de mensajes y atención al cliente vía WhatsApp.",
+    description:
+      "Automatización de mensajes y atención al cliente vía WhatsApp.",
     tiers: {
       basico: {
         name: "Basico",
@@ -168,7 +207,8 @@ const categories: Category[] = [
     id: "live",
     name: "Chatboot-Catalogo-Cuaderno",
     icon: BookOpen,
-    description: "Gestión de pedidos en tiempo real con tienda online integrada.",
+    description:
+      "Gestión de pedidos en tiempo real con tienda online integrada.",
     tiers: {
       basico: {
         name: "Basico",
@@ -205,7 +245,11 @@ const categories: Category[] = [
         bg: "bg-rose-500/5",
         icon: Crown,
         featureLimit: 13,
-        featureData: { productos: "Ilimitados", usuarios: "Ilimitados", soporte: "24/7 Dedicado" },
+        featureData: {
+          productos: "Ilimitados",
+          usuarios: "Ilimitados",
+          soporte: "24/7 Dedicado",
+        },
       },
     },
   },
@@ -254,7 +298,6 @@ const categories: Category[] = [
       },
     },
   }, */
-  
 ];
 
 const categoryFeatures: Record<string, any[]> = {
@@ -275,7 +318,6 @@ const categoryFeatures: Record<string, any[]> = {
     { id: "ubicacion", label: "Ubicación", icon: MapPin },
     { id: "redes", label: "Enlaces Redes sociales", icon: Share2 },
     { id: "reportes", label: "Reportes estadísticos", icon: BarChart3 },
-    
   ],
   live: [
     { id: "productos", label: "Productos", icon: Package },
@@ -319,19 +361,37 @@ const categoryFeatures: Record<string, any[]> = {
   ],
 };
 
-const FeatureRow = ({ feat, included, tierData }: { feat: any, included: boolean, tierData?: any }) => {
+const FeatureRow = ({
+  feat,
+  included,
+  tierData,
+}: {
+  feat: any;
+  included: boolean;
+  tierData?: any;
+}) => {
   const customValue = tierData?.[feat.id];
   const Icon = feat.icon;
 
   return (
-    <div className={`flex items-center gap-3 transition-opacity ${included ? "opacity-100" : "opacity-25"}`}>
-      <div className={`size-6 md:size-8 rounded-lg flex items-center justify-center flex-shrink-0 ${included ? "bg-primary/20" : "bg-white/5"}`}>
-        <Icon className={`size-3.5 md:size-4 ${included ? "text-primary" : "text-foreground/40"}`} />
+    <div
+      className={`flex items-center gap-3 transition-opacity ${included ? "opacity-100" : "opacity-25"}`}
+    >
+      <div
+        className={`size-6 md:size-8 rounded-lg flex items-center justify-center flex-shrink-0 ${included ? "bg-primary/20" : "bg-white/5"}`}
+      >
+        <Icon
+          className={`size-3.5 md:size-4 ${included ? "text-primary" : "text-foreground/40"}`}
+        />
       </div>
       <div className="flex flex-col flex-1 min-w-0">
-        <span className="text-xs md:text-sm font-semibold truncate leading-tight">{feat.label}</span>
+        <span className="text-xs md:text-sm font-semibold truncate leading-tight">
+          {feat.label}
+        </span>
         {customValue && included && (
-          <span className="text-[11px] md:text-[12px] font-bold text-primary tracking-wide">{customValue}</span>
+          <span className="text-[11px] md:text-[12px] font-bold text-primary tracking-wide">
+            {customValue}
+          </span>
         )}
       </div>
       {included ? (
@@ -343,14 +403,22 @@ const FeatureRow = ({ feat, included, tierData }: { feat: any, included: boolean
   );
 };
 
-const PricingCard = ({ tier, categoryId, categoryName }: { tier: PlanTier, categoryId: string, categoryName: string }) => {
+const PricingCard = ({
+  tier,
+  categoryId,
+  categoryName,
+}: {
+  tier: PlanTier;
+  categoryId: string;
+  categoryName: string;
+}) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const features = categoryFeatures[categoryId] || [];
   const PlanIcon = tier.icon;
-  const waLink = `https://wa.me/59169867332?text=Hola%20MiraCode!%20Estoy%20interesado%20en%20el%20Plan%20*${encodeURIComponent(categoryName)}%20-%20${encodeURIComponent(tier.name)}*%20%C2%BFPodr%C3%ADan%20darme%20m%C3%A1s%20informaci%C3%B3n%3F`;
+  const waLink = `https://wa.me/59164208925?text=Hola%20MiraCode!%20Estoy%20interesado%20en%20el%20Plan%20*${encodeURIComponent(categoryName)}%20-%20${encodeURIComponent(tier.name)}*%20%C2%BFPodr%C3%ADan%20darme%20m%C3%A1s%20informaci%C3%B3n%3F`;
 
   return (
-    <motion.div 
+    <motion.div
       layout
       className={`relative flex flex-col w-full max-w-xs md:max-w-sm rounded-2xl border-2 transition-all duration-300 backdrop-blur-xl
       ${tier.border} ${tier.bg} ${tier.popular ? "ring-2 ring-primary/40 shadow-xl" : "shadow-lg"}`}
@@ -364,62 +432,90 @@ const PricingCard = ({ tier, categoryId, categoryName }: { tier: PlanTier, categ
       )}
 
       <div className="p-4 md:p-6 text-center space-y-4 border-b border-white/5">
-        <div className={`size-12 md:size-16 mx-auto rounded-2xl bg-gradient-to-br ${tier.color} flex items-center justify-center shadow-lg`}>
+        <div
+          className={`size-12 md:size-16 mx-auto rounded-2xl bg-gradient-to-br ${tier.color} flex items-center justify-center shadow-lg`}
+        >
           <PlanIcon className="size-7 md:size-9 text-white" />
         </div>
         <div>
-          <h3 className="text-xl md:text-2xl font-bold tracking-tight uppercase leading-none">{tier.name}</h3>
-          <p className="text-[10px] md:text-xs text-foreground/60 font-semibold uppercase tracking-wider mt-1.5">{tier.description}</p>
+          <h3 className="text-xl md:text-2xl font-bold tracking-tight uppercase leading-none">
+            {tier.name}
+          </h3>
+          <p className="text-[10px] md:text-xs text-foreground/60 font-semibold uppercase tracking-wider mt-1.5">
+            {tier.description}
+          </p>
         </div>
       </div>
 
       <div className="flex flex-col items-center justify-center py-6 bg-white/5 space-y-1">
-        {typeof tier.price === 'number' && (
+        {typeof tier.price === "number" && (
           <div className="flex items-center gap-3">
             <span className="text-lg md:text-xl text-foreground/50 line-through decoration-red-500 decoration-2 font-medium">
               {tier.price === 0 ? "9.9" : Math.round(tier.price * 1.4)} Bs.
             </span>
-            <span className={`px-3 py-1 rounded-full bg-gradient-to-r ${tier.color} text-[10px] md:text-xs font-black text-white uppercase tracking-tight shadow-md`}>
-               -{tier.price === 0 ? "100" : "30"}% OFF
+            <span
+              className={`px-3 py-1 rounded-full bg-gradient-to-r ${tier.color} text-[10px] md:text-xs font-black text-white uppercase tracking-tight shadow-md`}
+            >
+              -{tier.price === 0 ? "100" : "30"}% OFF
             </span>
           </div>
         )}
         <div className="flex items-baseline gap-1.5">
-          <span className={`text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br ${tier.color} leading-none`}>
+          <span
+            className={`text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-br ${tier.color} leading-none`}
+          >
             {tier.price}
           </span>
-          <span className="text-sm md:text-base font-semibold text-foreground/40 uppercase">Bs.</span>
+          <span className="text-sm md:text-base font-semibold text-foreground/40 uppercase">
+            Bs.
+          </span>
         </div>
       </div>
 
       <div className="flex-1 p-6 md:p-8 space-y-4">
         {/* BOTÓN DE FLECHA (SOLO MÓVIL) */}
-        <button 
+        <button
           onClick={() => setIsExpanded(!isExpanded)}
           className="md:hidden w-full flex items-center justify-between p-4 bg-primary/10 rounded-xl border border-primary/20"
         >
-          <span className="font-bold text-[10px] uppercase tracking-wide text-primary">Ver Beneficios</span>
-          {isExpanded ? <ChevronUp className="text-primary size-4" /> : <ChevronDown className="text-primary size-4" />}
+          <span className="font-bold text-[10px] uppercase tracking-wide text-primary">
+            Ver Beneficios
+          </span>
+          {isExpanded ? (
+            <ChevronUp className="text-primary size-4" />
+          ) : (
+            <ChevronDown className="text-primary size-4" />
+          )}
         </button>
 
         {/* LISTA DESKTOP (SIEMPRE VISIBLE) */}
         <div className="hidden md:block space-y-3">
           {features.map((feat, idx) => (
-            <FeatureRow key={feat.id} feat={feat} included={idx < tier.featureLimit} tierData={tier.featureData} />
+            <FeatureRow
+              key={feat.id}
+              feat={feat}
+              included={idx < tier.featureLimit}
+              tierData={tier.featureData}
+            />
           ))}
         </div>
 
         {/* LISTA MÓVIL (ACORDEÓN) */}
         <AnimatePresence>
           {isExpanded && (
-            <motion.div 
+            <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               className="md:hidden overflow-hidden space-y-3 pt-1"
             >
               {features.map((feat, idx) => (
-                <FeatureRow key={feat.id} feat={feat} included={idx < tier.featureLimit} tierData={tier.featureData} />
+                <FeatureRow
+                  key={feat.id}
+                  feat={feat}
+                  included={idx < tier.featureLimit}
+                  tierData={tier.featureData}
+                />
               ))}
             </motion.div>
           )}
@@ -451,11 +547,12 @@ export const PricingPlans = () => {
 
       {/* Header */}
       <div className="text-center mb-4 md:mb-6 max-w-5xl mx-auto ">
-        <motion.span 
-          initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
+        <motion.span
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
           className="inline-block px-4 md:px-6 py-2 md:py-2.5 rounded-full border border-primary/40 bg-primary/10 text-primary text-[9px] md:text-xs font-bold tracking-wider uppercase"
         >
-          MiraCode 
+          MiraCode
         </motion.span>
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight uppercase italic">
           Nuestras <br />
@@ -473,16 +570,27 @@ export const PricingPlans = () => {
                 <category.icon className="size-7 md:size-10 text-primary" />
               </div>
               <div className="space-y-2 md:space-y-3">
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold uppercase tracking-tight italic leading-none">{category.name}</h2>
-                <p className="text-foreground/60 text-sm md:text-base max-w-3xl font-medium mx-auto">{category.description}</p>
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold uppercase tracking-tight italic leading-none">
+                  {category.name}
+                </h2>
+                <p className="text-foreground/60 text-sm md:text-base max-w-3xl font-medium mx-auto">
+                  {category.description}
+                </p>
               </div>
             </div>
 
             {/* CONTENEDOR CENTRADO DINÁMICO */}
             <div className="flex flex-wrap justify-center gap-4 md:gap-6">
               {Object.entries(category.tiers).map(([key, tier]) => (
-                <div key={key} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] min-w-[260px] max-w-[320px]">
-                  <PricingCard tier={tier as PlanTier} categoryId={category.id} categoryName={category.name} />
+                <div
+                  key={key}
+                  className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] min-w-[260px] max-w-[320px]"
+                >
+                  <PricingCard
+                    tier={tier as PlanTier}
+                    categoryId={category.id}
+                    categoryName={category.name}
+                  />
                 </div>
               ))}
             </div>

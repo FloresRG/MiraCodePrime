@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Mail, MessageSquare, Send, User } from "lucide-react";
 
-const WA_NUMBER = "59169867332";
+const WA_NUMBER = "59164208925";
 const WA_URL = `https://wa.me/${WA_NUMBER}`;
 
 export const ContactForm = () => {
@@ -62,7 +62,7 @@ export const ContactForm = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold">WhatsApp</h4>
-                  <p className="text-muted-foreground">+591 69867332</p>
+                  <p className="text-muted-foreground">+591 64208925</p>
                 </div>
               </div>
             </div>
@@ -74,10 +74,7 @@ export const ContactForm = () => {
             viewport={{ once: true }}
             className="bg-card/50 border border-border/40 p-6 md:p-12 rounded-3xl md:rounded-[3rem] backdrop-blur-md shadow-2xl shadow-primary/5"
           >
-            <form
-              className="space-y-6 md:space-y-10"
-              onSubmit={handleSubmit}
-            >
+            <form className="space-y-6 md:space-y-10" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="name">Nombre</Label>
@@ -107,7 +104,11 @@ export const ContactForm = () => {
 
               <div className="space-y-2">
                 <Label htmlFor="subject">Asunto</Label>
-                <Input ref={subjectRef} id="subject" placeholder="¿En qué podemos ayudarte?" />
+                <Input
+                  ref={subjectRef}
+                  id="subject"
+                  placeholder="¿En qué podemos ayudarte?"
+                />
               </div>
 
               <div className="space-y-2">
@@ -120,7 +121,10 @@ export const ContactForm = () => {
                 />
               </div>
 
-              <Button type="submit" className="w-full h-12 text-lg font-semibold group rounded-xl">
+              <Button
+                type="submit"
+                className="w-full h-12 text-lg font-semibold group rounded-xl"
+              >
                 Enviar por WhatsApp
                 <Send className="ml-2 size-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </Button>
